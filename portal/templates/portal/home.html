@@ -1,0 +1,130 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Home - Lost & Found Portal{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-primary text-white rounded p-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="display-4 mb-3">Lost & Found Portal</h1>
+            <p class="lead mb-4">Helping you reconnect with your lost belongings and return found items to their rightful owners.</p>
+            <div class="d-flex gap-3">
+                <a href="{% url 'report_lost' %}" class="btn btn-success btn-lg">
+                    <i class="bi bi-plus-circle"></i> Report Lost Item
+                </a>
+                <a href="{% url 'report_found' %}" class="btn btn-info btn-lg">
+                    <i class="bi bi-plus-circle"></i> Report Found Item
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <i class="bi bi-search-heart" style="font-size: 8rem; opacity: 0.7;"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-danger text-white">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-exclamation-triangle"></i> Recent Lost Items
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_lost %}
+                    {% for item in recent_lost %}
+                        <div class="border-bottom pb-2 mb-3">
+                            <h6 class="mb-1">
+                                <a href="{% url 'lost_item_detail' item.pk %}" class="text-decoration-none">
+                                    {{ item.title }}
+                                </a>
+                            </h6>
+                            <small class="text-muted">
+                                <i class="bi bi-geo-alt"></i> {{ item.location_lost }} • 
+                                <i class="bi bi-calendar"></i> {{ item.date_lost }}
+                            </small>
+                        </div>
+                    {% endfor %}
+                    <div class="text-center">
+                        <a href="{% url 'lost_items' %}" class="btn btn-outline-danger btn-sm">
+                            View All Lost Items <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No lost items reported yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-check-circle"></i> Recent Found Items
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_found %}
+                    {% for item in recent_found %}
+                        <div class="border-bottom pb-2 mb-3">
+                            <h6 class="mb-1">
+                                <a href="{% url 'found_item_detail' item.pk %}" class="text-decoration-none">
+                                    {{ item.title }}
+                                </a>
+                            </h6>
+                            <small class="text-muted">
+                                <i class="bi bi-geo-alt"></i> {{ item.location_found }} • 
+                                <i class="bi bi-calendar"></i> {{ item.date_found }}
+                            </small>
+                        </div>
+                    {% endfor %}
+                    <div class="text-center">
+                        <a href="{% url 'found_items' %}" class="btn btn-outline-success btn-sm">
+                            View All Found Items <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No found items reported yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-search text-primary" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Search Items</h5>
+                <p class="card-text">Search through lost and found items to find what you're looking for.</p>
+                <a href="{% url 'search_items' %}" class="btn btn-primary">Start Searching</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Report Lost</h5>
+                <p class="card-text">Lost something? Report it here to help others return it to you.</p>
+                <a href="{% url 'report_lost' %}" class="btn btn-danger">Report Lost Item</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Report Found</h5>
+                <p class="card-text">Found something? Report it here to help reunite it with its owner.</p>
+                <a href="{% url 'report_found' %}" class="btn btn-success">Report Found Item</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

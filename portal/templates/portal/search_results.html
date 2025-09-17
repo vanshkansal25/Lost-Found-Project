@@ -1,0 +1,139 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Search Results - Lost & Found Portal{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="bi bi-search"></i> Search Items
+        </h5>
+    </div>
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-3">
+                {{ search_form.q }}
+            </div>
+            <div class="col-md-2">
+                {{ search_form.category }}
+            </div>
+            <div class="col-md-2">
+                {{ search_form.location }}
+            </div>
+            <div class="col-md-2">
+                {{ search_form.type }}
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+            <div class="col-md-1">
+                <a href="{% url 'search_items' %}" class="btn btn-outline-secondary w-100">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if query or selected_category or selected_location %}
+    <div class="mb-4">
+        <h4>Search Results</h4>
+        <p class="text-muted">
+            {% if query %}Search for: "{{ query }}"{% endif %}
+            {% if selected_category %}Category: "{{ selected_category }}"{% endif %}
+            {% if selected_location %}Location: "{{ selected_location }}"{% endif %}
+        </p>
+    </div>
+
+    {% if item_type == 'all' or item_type == 'lost' %}
+        {% if lost_items %}
+            <div class="mb-5">
+                <h5 class="text-danger mb-3">
+                    <i class="bi bi-exclamation-triangle"></i> Lost Items ({{ lost_items|length }})
+                </h5>
+                <div class="row">
+                    {% for item in lost_items %}
+                        <div class="col-md-6 col-lg-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <h6 class="card-title mb-0">{{ item.category.name }}</h6>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ item.title }}</h6>
+                                    <p class="card-text">{{ item.description|truncatewords:15 }}</p>
+                                    <p class="card-text">
+                                        <small class="text-muted">
+                                            <i class="bi bi-geo-alt"></i> {{ item.location_lost }}<br>
+                                            <i class="bi bi-calendar"></i> {{ item.date_lost }}
+                                        </small>
+                                    </p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{% url 'lost_item_detail' item.pk %}" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye"></i> View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+
+    {% if item_type == 'all' or item_type == 'found' %}
+        {% if found_items %}
+            <div class="mb-5">
+                <h5 class="text-success mb-3">
+                    <i class="bi bi-check-circle"></i> Found Items ({{ found_items|length }})
+                </h5>
+                <div class="row">
+                    {% for item in found_items %}
+                        <div class="col-md-6 col-lg-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-success text-white">
+                                    <h6 class="card-title mb-0">{{ item.category.name }}</h6>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ item.title }}</h6>
+                                    <p class="card-text">{{ item.description|truncatewords:15 }}</p>
+                                    <p class="card-text">
+                                        <small class="text-muted">
+                                            <i class="bi bi-geo-alt"></i> {{ item.location_found }}<br>
+                                            <i class="bi bi-calendar"></i> {{ item.date_found }}
+                                        </small>
+                                    </p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{% url 'found_item_detail' item.pk %}" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye"></i> View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+
+    {% if not lost_items and not found_items %}
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> No items found matching your search criteria.
+            <br>
+            <small>Try adjusting your search terms or browse all items.</small>
+        </div>
+    {% endif %}
+{% else %}
+    <div class="text-center">
+        <i class="bi bi-search" style="font-size: 4rem; color: #6c757d;"></i>
+        <h4 class="text-muted mt-3">Search Lost & Found Items</h4>
+        <p class="text-muted">Enter search terms above to find items by title, description, category, or location.</p>
+        
+        <div class="mt-4">
+            <a href="{% url 'lost_items' %}" class="btn btn-outline-danger me-2">Browse Lost Items</a>
+            <a href="{% url 'found_items' %}" class="btn btn-outline-success">Browse Found Items</a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
